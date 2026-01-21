@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres_directo
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: tarea_db
+    volumes:
+      - volumentarea:/var/lib/postgresql/data
+    networks:
+      - redtarea
+    ports:
+      - "5433:5432"
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx_directo
+    volumes:
+      - ./html:/usr/share/nginx/html
+    networks:
+      - redtarea
+    ports:
+      - "8080:80"
+
+volumes:
+  volumentarea:
+    external: true
+
+networks:
+  redtarea:
+    external: true
